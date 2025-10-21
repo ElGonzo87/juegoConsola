@@ -1,0 +1,29 @@
+import random
+
+
+class Jugador:
+    #sólo me tienen que pasar nombre, porque los otros selfs van a estar seteados "por defecto" dentro de la clase.
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self.salud = 100 
+        self.nivel = 1
+        self.experiencia = 0
+
+    def atacar(self):
+        return random.randint(10, 20) * self.nivel
+    
+    def recibir_dano(self, dano):
+        self.salud -= dano
+        if(self.salud) <= 0:
+            print(f"{self.nombre} ha muerto. Game over!")
+        else:
+            print(f"te quedan {self.salud} puntos de salud")
+
+    def ganar_experiencia(self, experiencia):
+        print(f"{self.nombre} ha ganado {experiencia} puntos xp")
+        self.experiencia += experiencia
+        if self.experiencia >= 100:
+            self.nivel += 1
+            self.experiencia = 0
+            print(f"{self.nombre} ha aumentado su nivel a {self.nivel}")
+        
